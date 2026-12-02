@@ -1,0 +1,19 @@
+maestru: "0.4"
+
+allowedAuthors: [constancameneses]
+
+templates:
+  doc:
+    mandatory: []
+    optional: []
+  work-item:
+    enforced: false
+    list: []
+  work-spec:
+    enforced: false
+    list:
+      - implementation-plan-v1
+      - research-v1
+      - testing-plan-v1
+      - wireframes-v1
+      - diagrams-v1
