@@ -6,65 +6,66 @@
   <title>Finance Tracker — Protótipo C1/C2</title>
   <style>
     :root {
-      --bg: #f2efe7;
-      --panel: #fcfbf7;
-      --ink: #26372f;
-      --muted: #7b8178;
-      --line: #ddd9ce;
-      --green: #687d6b;
-      --green-dark: #405547;
-      --green-soft: #dde4d8;
-      --blue: #e7ece9;
-      --blue-strong: #7d9188;
-      --cream: #efe5ce;
-      --red: #9b685d;
-      --shadow: 0 10px 30px rgba(57, 62, 51, .055);
+      --bg: #f1eee8;
+      --panel: #fbfaf7;
+      --ink: #171717;
+      --muted: #77746d;
+      --line: #d8d4cb;
+      --green: #171717;
+      --green-dark: #171717;
+      --green-soft: #e6e2da;
+      --blue: #dfe4e3;
+      --blue-strong: #8e9a96;
+      --cream: #e8dfd0;
+      --red: #b11f32;
+      --shadow: 0 18px 44px rgba(23, 23, 23, .075);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.5 Arial, "Helvetica Neue", sans-serif; }
     button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; }
     .prototype-bar {
       height: 54px; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between;
-      background: #26372f; color: #f8f5ec;
+      background: #171717; color: #f8f5ec;
     }
+    .prototype-bar strong { font-family: Georgia, "Times New Roman", serif; font-size: 15px; font-style: italic; letter-spacing: 0; }
     .prototype-bar strong { letter-spacing: -.2px; }
     .variant-switch { display: flex; gap: 4px; background: rgba(255,255,255,.08); padding: 4px; border-radius: 8px; }
     .variant-switch button { border: 0; border-radius: 6px; padding: 8px 12px; background: transparent; color: #dfe3da; }
-    .variant-switch button.active { background: #f7f3e8; color: var(--ink); font-weight: 750; }
+    .variant-switch button.active { background: #f4f0e7; color: var(--ink); font-weight: 750; }
     .mode-label { margin-left: 12px; color: #dce9e3; font-size: 12px; }
     .app { min-height: calc(100vh - 54px); display: grid; grid-template-columns: 216px 1fr; }
-    .sidebar { padding: 22px 14px; background: #f8f6ef; border-right: 1px solid var(--line); }
+    .sidebar { padding: 24px 16px; background: #171717; border-right: 1px solid #171717; color: #f7f3e9; }
     .brand { display: flex; align-items: center; gap: 9px; padding: 4px 10px 22px; }
-    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green-dark); font-family: Georgia, serif; font-size: 17px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #d7d1c4; border-radius: 50%; background: transparent; color: #f7f3e9; font-family: Georgia, serif; font-size: 20px; font-style: italic; }
     .brand-name { font-size: 16px; font-weight: 800; }
     .nav { display: grid; gap: 5px; }
-    .nav button { width: 100%; border: 0; border-radius: 8px; background: transparent; padding: 11px 12px; text-align: left; color: var(--muted); display: flex; gap: 10px; align-items: center; }
-    .nav button.active { background: #ebece3; color: var(--green-dark); font-weight: 750; }
+    .nav button { width: 100%; border: 0; border-bottom: 1px solid #343434; border-radius: 0; background: transparent; padding: 13px 8px; text-align: left; color: #aaa89f; display: flex; gap: 10px; align-items: center; }
+    .nav button.active { background: #f7f3e9; color: #171717; font-weight: 800; }
     .nav-icon { width: 20px; text-align: center; }
     .sidebar-foot { position: absolute; bottom: 18px; width: 188px; }
-    .profile { display: flex; align-items: center; gap: 9px; padding: 10px; border-top: 1px solid var(--line); color: var(--muted); }
-    .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; color: #78684b; font-weight: 800; }
+    .profile { display: flex; align-items: center; gap: 9px; padding: 10px 8px; border-top: 1px solid #343434; color: #aaa89f; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--red); display: grid; place-items: center; color: #fff; font-family: Georgia, serif; font-weight: 800; }
     main { min-width: 0; padding: 28px 34px 36px; }
     .screen { display: none; max-width: 1180px; margin: auto; }
     .screen.active { display: block; }
     .heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 600; letter-spacing: -1px; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.05; font-weight: 500; letter-spacing: -1.5px; }
     .subtle { color: var(--muted); margin: 4px 0 0; }
-    .primary { border: 0; border-radius: 8px; background: var(--green-dark); color: #fff; padding: 11px 15px; font-weight: 750; box-shadow: 0 6px 16px rgba(64,85,71,.12); }
+    .primary { border: 0; border-radius: 0; background: var(--red); color: #fff; padding: 12px 17px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; box-shadow: none; }
     .primary:hover { background: var(--green-dark); }
-    .secondary { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 9px 12px; }
+    .secondary { border: 1px solid var(--ink); border-radius: 0; background: var(--panel); padding: 9px 12px; text-transform: uppercase; font-size: 11px; letter-spacing: .8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .grid-2 { display: grid; grid-template-columns: 1.35fr .65fr; gap: 14px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 0; box-shadow: var(--shadow); }
     .metric { padding: 17px 18px; }
-    .metric-label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
-    .metric-value { margin-top: 7px; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 600; letter-spacing: -.7px; }
+    .metric-label { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+    .metric-value { margin-top: 7px; font-family: Georgia, "Times New Roman", serif; font-size: 31px; font-weight: 500; letter-spacing: -1.2px; }
     .metric-meta { margin-top: 3px; color: var(--muted); font-size: 12px; }
-    .positive { color: var(--green); }
+    .positive { color: var(--red); }
     .panel { padding: 18px; }
     .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .panel-head h2 { margin: 0; font-size: 16px; }
+    .panel-head h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 500; }
     .tabs { display: inline-flex; background: #eeece4; border-radius: 8px; padding: 3px; }
     .tabs button { border: 0; background: transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); }
     .tabs button.active { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(23,53,47,.06); font-weight: 750; }
