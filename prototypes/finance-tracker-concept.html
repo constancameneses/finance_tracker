@@ -32,6 +32,7 @@
     .variant-switch { display: flex; gap: 6px; background: rgba(255,255,255,.10); padding: 4px; border-radius: 10px; }
     .variant-switch button { border: 0; border-radius: 7px; padding: 8px 12px; background: transparent; color: #dce9e3; }
     .variant-switch button.active { background: #fff; color: var(--ink); font-weight: 750; }
+    .mode-label { margin-left: 12px; color: #dce9e3; font-size: 12px; }
     .app { min-height: calc(100vh - 54px); display: grid; grid-template-columns: 216px 1fr; }
     .sidebar { padding: 22px 14px; background: #fbfcfa; border-right: 1px solid var(--line); }
     .brand { display: flex; align-items: center; gap: 9px; padding: 4px 10px 22px; }
@@ -129,6 +130,14 @@
     .source-choice button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 11px; }
     .source-choice button.active { border: 2px solid var(--green); background: var(--green-soft); color: var(--green-dark); font-weight: 750; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .quick-modal-layout { width: 390px; }
+    #fullModal.open { align-items: flex-start; justify-content: center; padding-top: 48px; }
+    #fullModal .c2-form {
+      width: 760px;
+      border: 2px solid #c7dacf;
+      box-shadow: 0 24px 70px rgba(23,53,47,.24);
+    }
+    .experience-label { display: inline-block; margin-bottom: 10px; border-radius: 99px; background: var(--cream); color: #75612f; padding: 5px 9px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; }
     .c2-form { max-width: 760px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .full { grid-column: 1 / -1; }
@@ -140,9 +149,12 @@
 <body>
   <div class="prototype-bar">
     <strong>Finance Tracker · Protótipo visual</strong>
-    <div class="variant-switch" aria-label="Selecionar variante">
-      <button id="c1Button" class="active" type="button">C1 · Entrada rápida</button>
-      <button id="c2Button" type="button">C2 · Formulário completo</button>
+    <div style="display:flex;align-items:center">
+      <span id="modeLabel" class="mode-label">Experiência C1 selecionada</span>
+      <div class="variant-switch" aria-label="Selecionar variante">
+        <button id="c1Button" class="active" type="button">C1 · Entrada rápida</button>
+        <button id="c2Button" type="button">C2 · Formulário completo</button>
+      </div>
     </div>
   </div>
 
@@ -271,7 +283,8 @@
   </div>
 
   <div id="quickModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
-    <div class="modal">
+    <div class="modal quick-modal-layout">
+      <span class="experience-label">C1 · Entrada rápida</span>
       <div class="modal-head"><h2 id="quickTitle">Nova despesa</h2><button class="close modal-close" type="button" aria-label="Fechar">×</button></div>
       <div class="field"><label>Valor</label><input class="amount" value="14,50 €" aria-label="Valor da despesa"></div>
       <div class="field"><label>Descrição</label><input value="Almoço" aria-label="Descrição"></div>
@@ -283,6 +296,7 @@
 
   <div id="fullModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fullTitle">
     <div class="modal c2-form" style="width:760px">
+      <span class="experience-label">C2 · Formulário completo</span>
       <div class="modal-head"><h2 id="fullTitle">Adicionar despesa</h2><button class="close modal-close" type="button" aria-label="Fechar">×</button></div>
       <div class="form-grid">
         <div class="field"><label>Descrição</label><input value="Almoço" aria-label="Descrição"></div>
@@ -320,6 +334,9 @@
       variant = next;
       document.getElementById('c1Button').classList.toggle('active', next === 'c1');
       document.getElementById('c2Button').classList.toggle('active', next === 'c2');
+      document.getElementById('modeLabel').textContent = next === 'c1'
+        ? 'Experiência C1 selecionada'
+        : 'Experiência C2 selecionada';
       document.querySelectorAll('.variant-banner').forEach(banner => banner.classList.toggle('show', next === 'c2'));
     }
 

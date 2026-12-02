@@ -33,3 +33,14 @@ docs/
 ```
 
 As decisões deixadas em aberto são registadas nos documentos canónicos como lacunas, em vez de serem preenchidas silenciosamente com suposições.
+
+## Protótipo visual
+
+- [Prototipo Finance Tracker C1/C2](prototypes/finance-tracker-concept.html)
+
+O protótipo permite comparar:
+
+- **C1 — Entrada rápida:** modal compacto para criar uma despesa rapidamente.
+- **C2 — Formulário completo:** formulário maior com data, notas e pré-visualização.
+
+Os dados e interações são apenas demonstrativos; não existe persistência nesta fase.
